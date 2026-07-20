@@ -1,7 +1,17 @@
 package main
 
-import "fmt"
+import (
+	"log"
+
+	"github.com/gofiber/fiber/v3"
+	"github.com/koderschol/vintarax/internal/bootstrap"
+)
 
 func main() {
-	fmt.Println("Hello World!")
+	app := fiber.New()
+
+	bootstrap.StartServer(app)
+	bootstrap.StartFrontend(app)
+
+	log.Fatal(app.Listen(":3000"))
 }

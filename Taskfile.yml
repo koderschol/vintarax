@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+tasks:
+  run:app:
+    desc: Start Application (Frontend & Server)
+    cmds:
+      - task: build:frontend
+      - go run ./cmd/app/main.go
+
+  dev:server:
+    desc: Start Development Server Only
+    cmds:
+      - go run ./cmd/server/main.go
+
+  dev:frontend:
+    desc: Start Frontend Only
+    dir: frontend
+    cmds:
+      - bun run dev
+
+  build:frontend:
+    desc: Build Frontend
+    dir: frontend
+    cmds:
+      - bun run build --prerender
