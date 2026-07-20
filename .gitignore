@@ -1,0 +1,63 @@
+# ##########################################
+# Go Build Outputs & Binaries
+# ##########################################
+# Compiled files
+*.o
+*.a
+*.so
+
+# Executables (Windows, Linux, macOS)
+*.exe
+*.exe~
+*.dll
+*.dylib
+*.test
+*.prof
+
+# Architecture specific extensions
+*.8
+*.6
+
+# Common build output directories
+bin/
+dist/
+out/
+
+# ##########################################
+# Go Toolchain & Dependency Management
+# ##########################################
+# Go workspace file
+go.work
+go.work.sum
+
+# Crash debugging files
+core
+
+# Dependency directories
+# Un-comment vendor/ if you do NOT want to commit your vendored dependencies
+# vendor/
+
+# ##########################################
+# Test Coverage & Profiling
+# ##########################################
+*.out
+*.coverprofile
+profile.cov
+
+# ##########################################
+# Environment Secrets & Configurations
+# ##########################################
+.env
+.env.*
+!.env.example
+secrets.yaml
+
+# ##########################################
+# Common IDEs and Editors
+# ##########################################
+# JetBrains (GoLand, IntelliJ)
+.idea/
+*.iml
+
+# Visual Studio Code
+.vscode/
