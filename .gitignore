@@ -22,6 +22,7 @@
 bin/
 dist/
 out/
+tmp/
 
 # ##########################################
 # Go Toolchain & Dependency Management

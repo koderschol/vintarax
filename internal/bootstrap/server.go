@@ -8,5 +8,5 @@ import (
 func StartServer(app *fiber.App) {
 	helloController := helloworld.NewHelloWorld()
 
-	app.Get("/", helloController.Hello)
+	app.Get("/api/hello", helloController.Hello)
 }

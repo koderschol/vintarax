@@ -2,17 +2,34 @@
 
 version: "3"
 
+dotenv: [".env"]
+
+vars:
+  DIR_APP: ./cmd/app/main.go
+  DIR_SERVER: ./cmd/server/main.go
+  TARGETS:
+    - GOOS: linux
+      GOARCH: amd64
+    - GOOS: linux
+      GOARCH: 386
+    - GOOS: windows
+      GOARCH: amd64
+    - GOOS: windows
+      GOARCH: 386
+    - GOOS: darwin
+      GOARCH: amd64
+
 tasks:
   run:app:
     desc: Start Application (Frontend & Server)
     cmds:
       - task: build:frontend
-      - go run ./cmd/app/main.go
+      - go run {{.DIR_APP}}
 
   dev:server:
     desc: Start Development Server Only
     cmds:
-      - go run ./cmd/server/main.go
+      - go run {{.DIR_SERVER}}
 
   dev:frontend:
     desc: Start Frontend Only
@@ -25,3 +42,13 @@ tasks:
     dir: frontend
     cmds:
       - bun run build --prerender
+
+  build:app:
+    desc: Build Full Application
+    cmds:
+      - task: build:frontend
+      - for: { var: TARGETS }
+        cmd: go build -o bin/{{.APP_NAME}}-{{.ITEM.GOOS}}-{{.ITEM.GOARCH}}{{if eq .ITEM.GOOS "windows"}}.exe{{end}} {{.DIR_APP}}
+        env:
+          GOOS: "{{.ITEM.GOOS}}"
+          GOARCH: "{{.ITEM.GOARCH}}"
